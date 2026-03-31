@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Mini C Compiler</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">
+            <span class="icon">⚡</span>
+            <h1>C-Optima</h1>
+        </div>
+        <p class="subtitle">AI-Powered Compiler Analysis & Optimization</p>
+    </header>
+
+    <main class="container">
+        <!-- Editors Section -->
+        <section class="editors-panel">
+            <div class="editor-container">
+                <div class="editor-header">
+                    <h2><span class="dot red"></span> Original Code</h2>
+                </div>
+                <!-- Pre-filled with problematic code -->
+                <textarea id="before-code" spellcheck="false" class="code-editor">
+int main() {
+    int a = 10;
+    int b = 20;
+    int x;
+    
+    // Undeclared variable 'c' and 'd'
+    c = a + b * d;
+    
+    int unused_var = 50; // Semantic Issue
+    
+    // Redundant assignment (analyzer)
+    a = a;
+    
+    if (a < 50) {
+        printf("Hello");
+        return 0;
+        
+        // Dead code (analyzer)
+        b = b + 1;
+    }
+    
+    return 1;
+}
+</textarea>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <h2><span class="dot green"></span> Improved Code</h2>
+                </div>
+                <!-- Pre-filled with fixed code -->
+                <textarea id="after-code" spellcheck="false" class="code-editor">
+int main() {
+    int a = 10;
+    int b = 20;
+    int c;
+    int d = 5;
+    
+    // Declared variables used cleanly
+    c = a + b * d;
+    
+    if (a < 50) {
+        printf("Hello");
+        return 0;
+    }
+    
+    return 1;
+}
+</textarea>
+            </div>
+        </section>
+
+        <!-- Action Area -->
+        <section class="action-panel">
+            <button id="analyze-btn" class="primary-btn">Analyze Code <span>→</span></button>
+        </section>
+
+        <!-- Results Area -->
+        <section id="results-panel" class="results-panel hidden">
+            <!-- ML Scores and Explanation -->
+            <div class="top-results">
+                <div class="score-card original">
+                    <h3>Original Score</h3>
+                    <div class="score-circle">
+                        <span id="score-before">--</span>
+                    </div>
+                </div>
+                
+                <div class="explanation-card">
+                    <h3>AI Analysis</h3>
+                    <p id="ai-explanation">Waiting for analysis...</p>
+                </div>
+                
+                <div class="score-card improved">
+                    <h3>Improved Score</h3>
+                    <div class="score-circle">
+                        <span id="score-after">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Compiler Outputs -->
+            <div class="compiler-pipeline">
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="issues-tab">Issues Tracker</button>
+                    <button class="tab-btn" data-target="syntax-tab">Syntax & Lexical</button>
+                    <button class="tab-btn" data-target="tac-tab">Three Address Code</button>
+                </div>
+                
+                <div class="tab-content active" id="issues-tab">
+                    <div class="grid-2">
+                        <div class="result-box">
+                            <h4>Original Code Issues</h4>
+                            <div id="before-issues" class="log-output"></div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Improved Code Issues</h4>
+                            <div id="after-issues" class="log-output"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="syntax-tab">
+                    <div class="grid-2">
+                        <div class="result-box">
+                            <h4>Original AST/Syntax</h4>
+                            <div id="before-syntax" class="log-output"></div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Improved AST/Syntax</h4>
+                            <div id="after-syntax" class="log-output"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tac-tab">
+                    <div class="grid-2">
+                        <div class="result-box">
+                            <h4>Original TAC</h4>
+                            <div id="before-tac" class="log-output code-font"></div>
+                        </div>
+                        <div class="result-box">
+                            <h4>Improved TAC</h4>
+                            <div id="after-tac" class="log-output code-font"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="/script.js"></script>
+</body>
+</html>
